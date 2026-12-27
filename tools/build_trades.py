@@ -19,9 +19,9 @@ ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="current
 # and copy written for that trade rather than find-and-replaced.
 TRADES = [
  dict(slug='plumbers', trade='plumbers', one='plumber', demo='plumbing', demo_name='Hartley Plumbing &amp; Heating', dark=False,
-  title='Websites for plumbers from £250 | Live in 7 days | Launch250',
-  desc='A professional plumber website for a flat £250, live within a week. Built for emergency callouts: one huge call button, Gas Safe badge, areas covered, real reviews. No contract.',
-  h1='Websites for plumbers.', h1b='£250, live in a week.',
+  title='Websites for plumbers from £250 | One-page web design | Launch250',
+  desc='A professional plumber website for a flat £250, with hosting included for year one. Built for emergency callouts: one huge call button, Gas Safe badge, areas covered, real reviews. No contract.',
+  h1='Websites for plumbers.', h1b='From £250.',
   lede='Most plumbing jobs start with someone standing in a wet kitchen, phone in hand, searching “plumber near me”. Your website has about four seconds to make them ring you. We build plumber websites that do exactly that, for a flat £250.',
   needs=[
    ('One enormous call button', 'On a phone, it sits under the thumb from the second the page loads. That is the whole job.'),
@@ -43,8 +43,8 @@ TRADES = [
  ),
  dict(slug='electricians', trade='electricians', one='electrician', demo='electrical', demo_name='Volt Electrical', dark=True,
   title='Websites for electricians from £250 | NICEIC-ready design | Launch250',
-  desc='A professional electrician website for a flat £250, live within a week. NICEIC or NAPIT badge, EICR and EV charger services, areas covered, real reviews. No contract, no subscription.',
-  h1='Websites for electricians.', h1b='£250, live in a week.',
+  desc='A professional electrician website for a flat £250, with hosting included for year one. NICEIC or NAPIT badge, EICR and EV charger services, areas covered, real reviews. No contract, no subscription.',
+  h1='Websites for electricians.', h1b='From £250.',
   lede='Landlords need an EICR by Friday. A homeowner wants an EV charger and has three quotes to get. Both are on Google right now, and both want to see you are registered, local and easy to reach. We build electrician websites that answer those three questions fast, for £250.',
   needs=[
    ('Your registration, visible', 'NICEIC, NAPIT or ELECSA badge and number near the top, linked so it can be checked.'),
@@ -66,8 +66,8 @@ TRADES = [
  ),
  dict(slug='joiners', trade='joiners and carpenters', one='joiner', demo='joinery', demo_name='Northgate Joinery', dark=False,
   title='Websites for joiners and carpenters from £250 | Launch250',
-  desc='A professional joinery website for a flat £250, live within a week. Built around your photos: fitted kitchens, wardrobes, staircases and bespoke work, with a gallery that loads fast and a quote form.',
-  h1='Websites for joiners.', h1b='£250, live in a week.',
+  desc='A professional joinery website for a flat £250, with hosting included for year one. Built around your photos: fitted kitchens, wardrobes, staircases and bespoke work, with a gallery that loads fast and a quote form.',
+  h1='Websites for joiners.', h1b='From £250.',
   lede='Joinery sells on photos. A customer who sees your fitted wardrobe or oak staircase is halfway to booking before they read a word. We build joiner websites that put the work first, load fast on a phone, and turn a browse into a quote request. £250, no contract.',
   needs=[
    ('A gallery that does your work justice', 'Big, fast photos, grouped by kitchens, wardrobes, staircases, doors. Shrunk properly so they still load in a second.'),
@@ -89,8 +89,8 @@ TRADES = [
  ),
  dict(slug='landscapers', trade='landscapers and gardeners', one='landscaper', demo='landscaping', demo_name='Greenway Landscapes', dark=False,
   title='Websites for landscapers and gardeners from £250 | Launch250',
-  desc='A professional landscaping website for a flat £250, live within a week. Patios, decking, turfing, fencing and garden design, shown with big before-and-after photos and a quote form that asks the right questions.',
-  h1='Websites for landscapers.', h1b='£250, live in a week.',
+  desc='A professional landscaping website for a flat £250, with hosting included for year one. Patios, decking, turfing, fencing and garden design, shown with big before-and-after photos and a quote form that asks the right questions.',
+  h1='Websites for landscapers.', h1b='From £250.',
   lede='Garden work is seasonal, visual and local. The customer wants to see a patio you have laid, know you cover their town, and get a rough price without a fuss. We build landscaping websites that do all three on a phone screen, for £250 and no contract.',
   needs=[
    ('Before-and-after photos, large', 'A muddy plot next to the finished patio is the most persuasive thing on the page. We give it room.'),
@@ -112,8 +112,8 @@ TRADES = [
  ),
  dict(slug='barbers', trade='barbers', one='barber', demo='barbers', demo_name='Fade &amp; Co', dark=True,
   title='Websites for barbers from £250 | Booking-ready design | Launch250',
-  desc='A professional barber shop website for a flat £250, live within a week. Price list, opening hours, walk-in or book, your Instagram, and a map. Online booking as an add-on. No contract.',
-  h1='Websites for barbers.', h1b='£250, live in a week.',
+  desc='A professional barber shop website for a flat £250, with hosting included for year one. Price list, opening hours, walk-in or book, your Instagram, and a map. Online booking as an add-on. No contract.',
+  h1='Websites for barbers.', h1b='From £250.',
   lede='Nobody reads a barber\'s website. They glance at it, on a phone, for the price of a skin fade and whether you are open now. Then they book or they walk in. We build barber websites that answer in one screen and cost £250, once.',
   needs=[
    ('The price list, first', 'Skin fade, scissor cut, beard, kids, OAP. Prices in big type. It is the only thing most visitors came for.'),
@@ -135,8 +135,8 @@ TRADES = [
  ),
  dict(slug='dog-groomers', trade='dog groomers', one='dog groomer', demo='doggrooming', demo_name='Muddy Paws Grooming', dark=False,
   title='Websites for dog groomers from £250 | Launch250',
-  desc='A professional dog grooming website for a flat £250, live within a week. Prices by size and breed, before-and-after photos, booking, opening hours and your qualifications. No contract.',
-  h1='Websites for dog groomers.', h1b='£250, live in a week.',
+  desc='A professional dog grooming website for a flat £250, with hosting included for year one. Prices by size and breed, before-and-after photos, booking, opening hours and your qualifications. No contract.',
+  h1='Websites for dog groomers.', h1b='From £250.',
   lede='A new customer has a nervous cockapoo and three questions: how much, are you gentle, and can I book. We build dog grooming websites that answer all three before they scroll, with the kind of photos that make people want to bring their dog to you. £250, once.',
   needs=[
    ('Prices by size or breed', 'Small, medium, large, plus the usual breeds. A price table stops the “how much for a cockapoo” messages.'),
@@ -192,7 +192,7 @@ def ld(t, url):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
 
 def page(t, header, footer, form):
-    url = f"{SITE}/websites-for-{t['slug']}.html"
+    url = f"{SITE}/websites-for-{t['slug']}"
     needs = '\n'.join(f'''      <article class="card reveal">
         <h3>{h}</h3>
         <p>{p}</p>
@@ -223,6 +223,7 @@ def page(t, header, footer, form):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/quote-assistant.css">
 <script type="application/ld+json">
 {ld(t, url)}
 </script>
@@ -289,7 +290,7 @@ def page(t, header, footer, form):
   </div>
 </section>
 
-<section class="section section--ink">
+<section class="section section--ink" id="pricing">
   <div class="shell">
     <div class="split">
       <div class="reveal">
@@ -308,7 +309,7 @@ def page(t, header, footer, form):
   </div>
 </section>
 
-<section class="section section--mist">
+<section class="section section--mist" id="faq">
   <div class="shell">
     <div class="sechead center reveal">
       <span class="eyebrow">Straight answers</span>
@@ -349,6 +350,7 @@ def main():
     src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     header = lift(src, '<header class="site-head">', '<main id="main">')
     header = header.replace(' aria-current="page"', '')
+    header = header.replace('href="#process"', 'href="index.html#process"')
     footer = src[src.index('<footer class="site-foot">'):]
     form = lift(src, '        <form class="form" data-form', '      </div>\n    </div>')
     form = form.replace('placeholder="A one-page site for my joinery business — I\'ve got photos but no words yet."',

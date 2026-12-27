@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get a quote — websites from £250 | Launch250</title>
 <meta name="description" content="Tell us about your business and get a fixed written price and a launch date, usually within a few hours. Websites from a flat £250. No deposit to enquire.">
-<link rel="canonical" href="https://launch250.co.uk/contact.html">
+<link rel="canonical" href="https://launch250.co.uk/contact">
 <meta name="theme-color" content="#e10600">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Launch250">
 <meta property="og:title" content="Get a quote — websites from £250">
 <meta property="og:description" content="A fixed written price and a launch date, usually within a few hours.">
-<meta property="og:url" content="https://launch250.co.uk/contact.html">
+<meta property="og:url" content="https://launch250.co.uk/contact">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,11 +37,12 @@
    "@type": "ListItem",
    "position": 2,
    "name": "Let's get you live.",
-   "item": "https://launch250.co.uk/contact.html"
+   "item": "https://launch250.co.uk/contact"
   }
  ]
 }
 </script>
+<link rel="stylesheet" href="assets/css/quote-assistant.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -108,7 +109,7 @@
   </div>
 </section>
 
-<section class="section" id="quote-form">
+<section class="section">
   <div class="shell">
     <div class="cta reveal">
       <div class="cta__inner">
@@ -129,18 +130,18 @@
             <div class="step">
               <h3>We start on the design</h3>
               <p>Say yes and your build slot is booked. Nothing to pay until you've seen and approved the design.</p>
-              <span class="step__when">Then 7 days to live</span>
+              <span class="step__when">Launch within seven working days of design approval and receipt of content</span>
             </div>
           </div>
 
           <a class="btn btn--wa btn--lg" style="margin-top:2.5rem" href="https://wa.me/447522651942?text=Hi%20Launch250%2C%20I%27d%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Message us on WhatsApp</a>
           <ul class="checks" style="margin-top:1.5rem">
-            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span> Prefer to talk? <a class="tlink" href="tel:+447522651942">07522 651942</a>, Mon–Fri 8am–6pm</li>
-            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span> Or email <a class="tlink" href="mailto:hello@launch250.co.uk">hello@launch250.co.uk</a></li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span> <span>Prefer to talk? <a class="tlink" href="tel:+447522651942">07522 651942</a>, Mon–Fri 8am–6pm</span></li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span> <span>Or email <a class="tlink" href="mailto:hello@launch250.co.uk">hello@launch250.co.uk</a></span></li>
           </ul>
         </div>
 
-        <form class="form" data-form novalidate data-endpoint="https://hffwugpulmerckzqzjfv.supabase.co/functions/v1/launch250-enquiry">
+        <form class="form" id="quote-form" data-form method="post" data-endpoint="https://hffwugpulmerckzqzjfv.supabase.co/functions/v1/launch250-enquiry">
           <div class="form__ok" data-form-ok role="status">
             <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span>
             <span><strong>Got it — thanks.</strong><br>We'll come back with a fixed price and a launch date, usually within a few hours.</span>
@@ -173,6 +174,8 @@
             <select id="c-type" name="package" required>
               <option value="">Choose one…</option>
               <option>The £250 website — one page</option>
+              <option>The Grower — £600</option>
+              <option>The Shop — £950</option>
               <option>Multiple pages</option>
               <option>Website + SEO</option>
               <option>Online shop</option>
@@ -198,8 +201,9 @@
 
           <div class="hp" aria-hidden="true"><label for="c-hp">Leave blank</label><input id="c-hp" name="company_url" type="text" tabindex="-1" autocomplete="off"></div>
 
-          <button class="btn btn--red btn--lg btn--block" type="submit">Send and get my price</button>
-          <p class="form__fine">No deposit, no obligation. We reply to everything and we never resell your details.</p>
+          <button class="btn btn--red btn--lg btn--block" type="submit" disabled>Request my quote</button>
+          <noscript>Please email <a href="mailto:hello@launch250.co.uk">hello@launch250.co.uk</a> or call <a href="tel:+447522651942">07522 651942</a> to request your quote.</noscript>
+          <p class="form__fine">We use these details to prepare your quote and contact you about the project. Nothing to pay today.</p>
         </form>
       </div>
     </div>
@@ -260,8 +264,7 @@
   </g></svg>
           <span class="logo__word">Launch<em>250</em></span>
         </a>
-        <p class="foot__blurb">Professional websites for British small businesses, from a flat £250.
-          Built for £250, live in seven days, and the keys are yours.</p>
+        <p class="foot__blurb">One-page websites for UK small businesses from £250. You own the website and the files.</p>
       </div>
       <div class="foot__col">
         <h4>Site</h4>
@@ -314,6 +317,7 @@
 </footer>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/quote-assistant.js" defer></script>
 
 <a class="wa-float" href="https://wa.me/447522651942?text=Hi%20Launch250%2C%20I%27d%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener" aria-label="Message Launch250 on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp us</span></a>
 </body>

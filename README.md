@@ -41,8 +41,7 @@ Colours, type, spacing and radii are CSS custom properties at the top of
 - Sticky header state, mobile nav with scrim and focus/escape handling
 - Scroll reveals with auto-staggered siblings (`IntersectionObserver`)
 - FAQ accordion (one open at a time, proper `aria-expanded`)
-- **Price builder** — reads `data-base` on `[data-builder]` and `data-price` /
-  `data-label` on each add-on checkbox, so prices are edited in the HTML, not the JS
+- **Price builder** — edit the catalogue in assets/js/main.js and the displayed prices in index.html and pricing.html together. Run the offline quote tests under tools/tests before release.
 - Animated stat counters, honeypot-protected forms, auto-updating copyright year
 - Every animation respects `prefers-reduced-motion`
 
@@ -118,8 +117,7 @@ zero contrast failures; re-run the audit after changing any accent.
 The businesses, reviews, statistics and addresses are illustrative. Phone
 numbers use the Ofcom ranges reserved for drama and demonstration
 (`01632 960xxx`), so they can never connect to a real person. Each demo footer
-credits Launch250 and links back. **Before using any of these as a real client
-site, replace the content entirely.**
+credits Launch250 and links back. Demo forms only simulate confirmation. Start paying client projects from the private client template, which handles real enquiry delivery.
 
 ### Photography
 

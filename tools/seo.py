@@ -22,7 +22,7 @@ def pages():
     return sorted(f for f in os.listdir(ROOT) if f.endswith('.html') and f not in PRIVATE)
 
 def url_for(f):
-    return f'{SITE}/' if f == 'index.html' else f'{SITE}/{f}'
+    return f'{SITE}/' if f == 'index.html' else f'{SITE}/{os.path.splitext(f)[0]}'
 
 def strip(s):
     return html.unescape(re.sub(r'<[^>]+>', '', s)).strip()

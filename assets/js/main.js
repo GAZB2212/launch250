@@ -106,65 +106,150 @@
     style: 'currency', currency: 'GBP', maximumFractionDigits: 0
   });
 
+  var extras = [
+    { id: 'booking', name: 'Online booking', price: 175, question: 'Do customers need to book a time with you?', detail: 'Let customers book a slot straight into your calendar.' },
+    { id: 'shop', name: 'Online shop', price: 450, question: 'Would you like to sell products on your website?', detail: 'Product pages, card payments and order emails for up to 25 products. Any payment-provider charges are separate and will be confirmed in your quote.' },
+    { id: 'seo', name: 'SEO launch pack', price: 300, question: 'Would you like extra help being found in search?', detail: 'An optional SEO launch pack on top of the basic search-friendly setup included in every build. Rankings and enquiries are not guaranteed.' },
+    { id: 'copy', name: 'Copywriting', price: 200, question: 'Would you like us to write the words?', detail: 'We interview you and write the website copy, so you do not have to start with a blank page.' },
+    { id: 'pages', name: 'Extra pages (up to 5)', price: 150, question: 'Do you need more than one page?', detail: 'Add up to five extra pages for services, your story, a gallery or the areas you cover.' },
+    { id: 'brand', name: 'Logo & brand kit', price: 125, question: 'Do you need a logo and a consistent look?', detail: 'A logo, colours, fonts and social profile artwork.' },
+    { id: 'language', name: 'Second language', price: 90, question: 'Do your customers need a second language?', detail: 'Add a translated version of your website. We will confirm the language and scope in your written quote.' }
+  ];
+  var plans = new Map([
+    ['start', { name: 'One-page website', price: 250 }],
+    ['grower', { name: 'The Grower', price: 600, detail: 'Up to six pages, copywriting, SEO launch pack, gallery, reviews and three months of small edits.' }],
+    ['shop', { name: 'The Shop', price: 950, detail: 'Everything in The Grower, up to 50 products, card payments, delivery options, stock training and six months of small edits.' }]
+  ]);
+  var hosting = { id: 'hosting', name: 'Hosting from year two', price: 60, recurring: true };
+
+  // Only catalogue identifiers can travel in a link. Never trust a supplied price.
+  function quoteFor(planId, choices) {
+    var plan = plans.get(planId);
+    var items = planId === 'start' ? extras.concat(hosting).filter(function (x) { return choices.has(x.id); }) : [];
+    var ids = items.map(function (x) { return x.id; });
+    var lines = [plan].concat(items);
+    var total = lines.reduce(function (sum, item) { return sum + (item.recurring ? 0 : item.price); }, 0);
+    var amount = GBP.format(total);
+    var params = new URLSearchParams({ plan: planId });
+    if (ids.length) params.set('extras', ids.join(','));
+    var note = (ids.includes('hosting') ? 'Year one included. Hosting selected at £60/year from year two.' :
+      'Hosting included for year one. Then £60/year or host it yourself.') + ' Domain separate, usually £10–£15/year.';
+    var label = (planId === 'start' && items.some(function (x) { return !x.recurring; }) ? 'Custom website' : plan.name) + ' · ' + amount;
+    function cost(item) { return GBP.format(item.price) + (item.recurring ? '/year' : ''); }
+    return {
+      id: planId, ids: ids, label: label, total: amount, params: params, note: note,
+      summary: lines.map(function (item) { return item.name + ' ' + cost(item); }).join('\n') + '\nBuild total ' + amount + '\n' + note,
+      render: function (container) {
+        container.replaceChildren();
+        lines.forEach(function (item) {
+          var row = document.createElement('div');
+          row.className = 'quote__line';
+          var name = document.createElement('span'), value = document.createElement('b');
+          name.textContent = item.name;
+          value.textContent = cost(item);
+          row.append(name, value);
+          container.append(row);
+        });
+        if (plan.detail) {
+          var info = document.createElement('p');
+          info.textContent = plan.detail;
+          container.append(info);
+        }
+      }
+    };
+  }
+
   function initBuilder() {
     var builder = document.querySelector('[data-builder]');
-    if (!builder) return;
-
-    var base = Number(builder.getAttribute('data-base')) || 250;
-    var boxes = builder.querySelectorAll('.addon input[type="checkbox"]');
-    var lines = builder.querySelector('[data-quote-lines]');
-    var totalEl = builder.querySelector('[data-quote-total]');
-    var subEl = builder.querySelector('[data-quote-sub]');
-    var hidden = document.querySelector('[data-quote-field]');
-
-    function render() {
-      var total = base;
-      var picked = [];
-      var yearly = 0; // recurring add-ons (hosting) never go in the one-off total
-
-      boxes.forEach(function (box) {
-        if (!box.checked) return;
-        var price = Number(box.getAttribute('data-price')) || 0;
-        if (box.hasAttribute('data-recurring')) { yearly += price; } else { total += price; }
-        picked.push(box.getAttribute('data-label'));
-      });
-
-      lines.innerHTML = '';
-      var baseLine = document.createElement('div');
-      baseLine.className = 'quote__line';
-      baseLine.innerHTML = '<span>Website build</span><b>' + GBP.format(base) + '</b>';
-      lines.appendChild(baseLine);
-
-      boxes.forEach(function (box) {
-        if (!box.checked) return;
-        var row = document.createElement('div');
-        row.className = 'quote__line';
-        row.innerHTML = '<span>' + box.getAttribute('data-label') + '</span><b>' +
-          GBP.format(Number(box.getAttribute('data-price')) || 0) +
-          (box.hasAttribute('data-recurring') ? '/yr' : '') + '</b>';
-        lines.appendChild(row);
-      });
-
-      totalEl.textContent = GBP.format(total);
-      if (!reduced) {
-        totalEl.classList.remove('is-bump');
-        void totalEl.offsetWidth; // restart the animation
-        totalEl.classList.add('is-bump');
+    var boxes = document.querySelectorAll('[data-builder] .addon input');
+    var form = document.querySelector('[data-form]');
+    var type = form && form.querySelector('select[name="package"]');
+    var field = form && form.querySelector('[name="quote"]');
+    var original = field && !field.hasAttribute('data-quote-field') ? field.value : '';
+    var params = new URLSearchParams(location.search);
+    var plan = params.get('plan');
+    var current = plans.has(plan) && (type || plan === 'start')
+      ? quoteFor(plan, new Set((params.get('extras') || '').split(','))) : null;
+    var panel;
+    if (form) {
+      if (!field) {
+        field = document.createElement('input');
+        field.type = 'hidden'; field.name = 'quote'; form.append(field);
       }
+      panel = document.createElement('section');
+      panel.className = 'enquiry-quote'; panel.setAttribute('aria-label', 'Your website quote');
+      panel.innerHTML = '<div class="enquiry-heading">Your selection <strong></strong></div>' +
+        '<div class="quote__lines"></div><p class="terms"></p><div class="quote-actions">' +
+        '<button type="button" data-edit>Edit choices</button><button type="button" data-remove>Remove quote</button></div>';
+      form.prepend(panel);
+      panel.querySelector('[data-edit]').onclick = function () {
+        if (current.id === 'start' && window.launchQuote.edit) window.launchQuote.edit();
+        else location.href = 'pricing.html?' + current.params + (current.id === 'start' ? '#addons' : '#tiers');
+      };
+      panel.querySelector('[data-remove]').onclick = function () {
+        update(null, true);
+        (type || form.elements.namedItem('name')).focus();
+      };
+    }
 
-      subEl.textContent = yearly
-        ? 'One payment of ' + GBP.format(total) + ' to build, then ' + GBP.format(yearly) + ' a year for hosting from year two.'
-        : 'One payment to build. Hosting included for a year, then £60 a year.';
-
-      if (hidden) {
-        hidden.value = (picked.length
-          ? 'Build ' + GBP.format(base) + ' + ' + picked.join(', ') + ' = ' + GBP.format(total)
-          : 'Build only — ' + GBP.format(base)) + (yearly ? ' (+ ' + GBP.format(yearly) + '/yr hosting from year two)' : '');
+    function update(quote, remember) {
+      current = quote;
+      var display = quote || quoteFor('start', new Set());
+      if (builder) {
+        boxes.forEach(function (box) { box.checked = display.ids.includes(box.dataset.extra); });
+        display.render(builder.querySelector('[data-quote-lines]'));
+        var total = builder.querySelector('[data-quote-total]');
+        total.textContent = display.total;
+        if (!reduced) {
+          total.classList.remove('is-bump');
+          void total.offsetWidth;
+          total.classList.add('is-bump');
+        }
+        builder.querySelector('[data-quote-sub]').textContent = display.note;
+        builder.querySelector('.quote .btn').href = 'contact.html?' + display.params + '#quote-form';
+      }
+      if (form) {
+        panel.hidden = !current;
+        if (type) {
+          type.disabled = !!current;
+          type.closest('.field').hidden = !!current;
+        }
+        field.value = current ? current.summary : original || '';
+        if (current) {
+          current.render(panel.querySelector('.quote__lines'));
+          panel.querySelector('strong').textContent = current.total + ' build';
+          panel.querySelector('.terms').textContent = current.note;
+          panel.querySelector('[data-edit]').textContent = current.id === 'start' ? 'Edit choices' : 'Compare packages';
+        }
+      }
+      if (remember && location.protocol !== 'file:') {
+        var url = new URL(location.href);
+        url.searchParams.delete('plan'); url.searchParams.delete('extras');
+        if (current) current.params.forEach(function (v, k) { url.searchParams.set(k, v); });
+        history.replaceState(history.state, '', url);
       }
     }
 
-    boxes.forEach(function (box) { box.addEventListener('change', render); });
-    render();
+    boxes.forEach(function (box) {
+      box.addEventListener('change', function () {
+        var selected = Array.from(boxes).filter(function (b) { return b.checked; });
+        update(quoteFor('start', new Set(selected.map(function (b) { return b.dataset.extra; }))), true);
+      });
+    });
+    update(current || (builder && form ? quoteFor('start', new Set()) : null));
+    window.launchQuote = {
+      extras: extras, hosting: hosting, quoteFor: quoteFor,
+      current: function () { return current; },
+      apply: function (quote) {
+        if (!form || form.dataset.sent) {
+          location.href = 'contact.html?' + quote.params + '#quote-form';
+          return;
+        }
+        update(quote, true);
+        form.scrollIntoView({block: 'start'});
+        form.elements.namedItem('name').focus({preventScroll: true});
+      }
+    };
   }
 
   /* ------------------------------------------------------- counting nums */
@@ -207,44 +292,59 @@
   /* --------------------------------------------------------------- form */
   function initForm() {
     document.querySelectorAll('[data-form]').forEach(function (form) {
-      form.addEventListener('submit', function (e) {
+      var btn = form.querySelector('button[type="submit"]');
+      var label = btn.textContent;
+      var error = document.createElement('div');
+      error.className = 'form-error'; error.hidden = true; error.tabIndex = -1;
+      error.setAttribute('role', 'alert');
+      error.innerHTML = '<strong>We couldn’t confirm delivery.</strong> Your details are still here. ' +
+        'Try again, <a href="mailto:hello@launch250.co.uk">email us</a> or <a href="https://wa.me/447522651942">message us on WhatsApp</a>.';
+      btn.before(error);
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
-        // Honeypot: real people leave this empty.
-        if (form.querySelector('.hp input') && form.querySelector('.hp input').value) return;
+        if (btn.disabled || form.querySelector('.hp input').value) return;
+        for (var input of form.querySelectorAll('input[required], textarea[required]')) input.value = input.value.trim();
         if (!form.reportValidity()) return;
-
-        var ok = form.querySelector('[data-form-ok]');
-        var btn = form.querySelector('button[type="submit"]');
-        var label = btn ? btn.textContent : '';
-        if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-
-        function done() {
-          if (btn) { btn.textContent = 'Sent'; }
-          if (ok) {
-            ok.classList.add('is-on');
-            ok.setAttribute('tabindex', '-1');
-            ok.focus({ preventScroll: true });
-          }
-          form.querySelectorAll('input, textarea, select').forEach(function (f) {
-            if (f.type !== 'hidden') f.setAttribute('readonly', 'readonly');
-          });
+        var payload = Object.fromEntries(new FormData(form));
+        var quote = window.launchQuote.current();
+        if (quote) {
+          payload.package = quote.label;
+          payload.quote = quote.summary;
+          // The existing inbox displays message and package, even when it omits quote.
+          payload.message = quote.summary + '\n\n' + payload.message;
         }
-        function failed() {
-          if (btn) { btn.disabled = false; btn.textContent = label; }
-          alert("Sorry, that didn't send. Please try again, or email hello@launch250.co.uk or WhatsApp 07522 651942.");
-        }
-
-        // Enquiries go to a Supabase function (data-endpoint), which stores
-        // them for the admin page and emails hello@ via Resend.
-        var payload = {};
-        new FormData(form).forEach(function (v, k) { payload[k] = v; });
         payload.page = location.pathname;
-        fetch(form.getAttribute('data-endpoint'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        }).then(function (r) { r.ok ? done() : failed(); }).catch(failed);
+        error.hidden = true;
+        btn.disabled = true; btn.textContent = 'Sending…';
+        form.setAttribute('aria-busy', 'true');
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, 20000);
+        try {
+          var response = await fetch(form.dataset.endpoint, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload), signal: controller.signal
+          });
+          if (!response.ok) throw new Error('Enquiry rejected');
+          var result = await response.json();
+          if (!result || result.error || !(result.ok === true || result.success === true || result.id)) {
+            throw new Error('Unconfirmed response');
+          }
+          form.dataset.sent = 'true';
+          btn.textContent = 'Enquiry received';
+          var ok = form.querySelector('[data-form-ok]');
+          ok.classList.add('is-on'); ok.tabIndex = -1;
+          form.replaceChildren(ok);
+          ok.focus({ preventScroll: true });
+          ok.scrollIntoView({block: 'center'});
+        } catch (_) {
+          btn.disabled = false; btn.textContent = label;
+          error.hidden = false; error.focus();
+        } finally {
+          clearTimeout(timer);
+          form.removeAttribute('aria-busy');
+        }
       });
+      btn.disabled = false;
     });
   }
 
